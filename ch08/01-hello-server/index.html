@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>상품 상세 | My Shop</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- 별 아이콘 정의 (별점 UI에서 재사용) -->
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+    <symbol id="icon-star" viewBox="0 0 24 24">
+      <path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96L12 2.5z" />
+    </symbol>
+  </svg>
+
+  <!-- 상단 헤더 -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="logo">My Shop</a>
+      <nav class="nav">
+        <ul>
+          <li><a href="#">홈</a></li>
+          <li><a href="#">전체 상품</a></li>
+          <li><a href="#">고객센터</a></li>
+          <li><a href="#">장바구니</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 본문 -->
+  <main class="container">
+    <article class="product">
+      <figure class="product-image">
+        <img src="sample.png" alt="블랙 무선 키보드와 무선 마우스, USB 수신기 세트">
+      </figure>
+
+      <section class="product-info">
+        <div class="product-heading">
+          <h1 class="product-name">슬림 무선 키보드 &amp; 마우스 세트</h1>
+
+          <!-- 별점: --rating 값(0~5)에 맞춰 채워진 별의 너비가 정해짐 -->
+          <div class="product-rating">
+            <span class="stars" style="--rating: 4.5" role="img" aria-label="별점 5점 만점에 4.5점">
+              <span class="stars-base" aria-hidden="true">
+                <svg><use href="#icon-star"></use></svg><svg><use href="#icon-star"></use></svg><svg><use href="#icon-star"></use></svg><svg><use href="#icon-star"></use></svg><svg><use href="#icon-star"></use></svg>
+              </span>
+              <span class="stars-fill" aria-hidden="true">
+                <svg><use href="#icon-star"></use></svg><svg><use href="#icon-star"></use></svg><svg><use href="#icon-star"></use></svg><svg><use href="#icon-star"></use></svg><svg><use href="#icon-star"></use></svg>
+              </span>
+            </span>
+            <span class="rating-score">4.5</span>
+            <a href="#reviews" class="rating-count">(1,284)</a>
+            <span class="rating-sales">· 100+ 구매</span>
+          </div>
+        </div>
+
+        <p class="product-description">
+          숫자 키패드까지 갖춘 풀배열 키보드와 손에 꼭 맞는 무선 마우스를 함께 담은 세트입니다.
+          작은 USB 수신기 하나만 꽂으면 키보드와 마우스를 바로 쓸 수 있어 책상 위 선 정리가 깔끔해집니다.
+          낮은 키 높이와 부드러운 키감 덕분에 오래 타이핑해도 손목 부담이 적고,
+          무광 블랙 마감으로 어떤 데스크 환경에도 잘 어울립니다.
+        </p>
+
+        <!-- 가격: 할인율 → 최종가 → 원가 순서 -->
+        <div class="product-price" data-price="29250">
+          <span class="price-discount"><span class="sr-only">할인율 </span>25%</span>
+          <strong class="price-final"><span class="sr-only">판매가 </span>29,250<span class="price-unit">원</span></strong>
+          <del class="price-original"><span class="sr-only">정가 </span>39,000원</del>
+        </div>
+
+        <!-- 수량 선택 + 총 결제 금액 -->
+        <div class="product-quantity">
+          <div class="quantity-row">
+            <span class="quantity-label" id="quantity-label">수량</span>
+            <div class="quantity-stepper" role="group" aria-labelledby="quantity-label">
+              <button type="button" class="qty-btn" id="qty-minus" aria-label="수량 줄이기">−</button>
+              <output class="qty-value" id="qty-value" aria-live="polite">1</output>
+              <button type="button" class="qty-btn" id="qty-plus" aria-label="수량 늘리기">+</button>
+            </div>
+          </div>
+          <div class="total-row">
+            <span class="total-label">총 결제 금액</span>
+            <strong class="total-price"><span id="total-price">29,250</span><span class="price-unit">원</span></strong>
+          </div>
+          <p class="quantity-note">최대 10개까지 구매할 수 있습니다.</p>
+        </div>
+
+        <!-- 구매 버튼 -->
+        <div class="product-actions">
+          <button type="button" class="btn btn-outline" id="btn-cart">장바구니 담기</button>
+          <button type="button" class="btn btn-primary" id="btn-buy">바로 구매</button>
+        </div>
+      </section>
+    </article>
+
+    <!-- 고객 리뷰 -->
+    <section class="reviews" id="reviews" aria-labelledby="reviews-title">
+      <div class="reviews-header">
+        <h2 class="reviews-title" id="reviews-title">고객 리뷰</h2>
+        <p class="reviews-summary">
+          <span class="reviews-average">4.5</span>
+          <span class="reviews-total">리뷰 1,284개</span>
+        </p>
+      </div>
+
+      <ul class="review-list">
+        <li class="review">
+          <div class="review-meta">
+            <span class="review-author">김민준</span>
+            <span class="stars stars-sm" style="--rating: 5" role="img" aria-label="별점 5점 만점에 5점">
+              <span class="stars-base" aria-hidden="true">
+                <svg><use href="#icon-star"></use></svg><svg><use href="#icon-star"></use></svg><svg><use href="#icon-star"></use></svg><svg><use href="#icon-star"></use></svg><svg><use href="#icon-star"></use></svg>
+              </span>
+              <span class="stars-fill" aria-hidden="true">
+                <svg><use href="#icon-star"></use></svg><svg><use href="#icon-star"></use></svg><svg><use href="#icon-star"></use></svg><svg><use href="#icon-star"></use></svg><svg><use href="#icon-star"></use></svg>
+              </span>
+            </span>
+            <time class="review-date" datetime="2026-10-28">2026.10.28</time>
+          </div>
+          <p class="review-content">
+            키감이 생각보다 훨씬 부드럽고 조용해서 사무실에서 쓰기 딱 좋아요.
+            수신기 하나로 키보드와 마우스가 같이 연결되니 선이 없어 책상이 정말 깔끔해졌습니다.
+          </p>
+        </li>
+
+        <li class="review">
+          <div class="review-meta">
+            <span class="review-author">이서연</span>
+            <span class="stars stars-sm" style="--rating: 4" role="img" aria-label="별점 5점 만점에 4점">
+              <span class="stars-base" aria-hidden="true">
+                <svg><use href="#icon-star"></use></svg><svg><use href="#icon-star"></use></svg><svg><use href="#icon-star"></use></svg><svg><use href="#icon-star"></use></svg><svg><use href="#icon-star"></use></svg>
+              </span>
+              <span class="stars-fill" aria-hidden="true">
+                <svg><use href="#icon-star"></use></svg><svg><use href="#icon-star"></use></svg><svg><use href="#icon-star"></use></svg><svg><use href="#icon-star"></use></svg><svg><use href="#icon-star"></use></svg>
+              </span>
+            </span>
+            <time class="review-date" datetime="2026-10-15">2026.10.15</time>
+          </div>
+          <p class="review-content">
+            가격 대비 만족스러워요. 숫자 키패드가 있어서 엑셀 작업할 때 편합니다.
+            마우스가 조금 작은 편이라 손이 큰 분들은 참고하시면 좋을 것 같아요.
+          </p>
+        </li>
+
+        <li class="review">
+          <div class="review-meta">
+            <span class="review-author">박지훈</span>
+            <span class="stars stars-sm" style="--rating: 5" role="img" aria-label="별점 5점 만점에 5점">
+              <span class="stars-base" aria-hidden="true">
+                <svg><use href="#icon-star"></use></svg><svg><use href="#icon-star"></use></svg><svg><use href="#icon-star"></use></svg><svg><use href="#icon-star"></use></svg><svg><use href="#icon-star"></use></svg>
+              </span>
+              <span class="stars-fill" aria-hidden="true">
+                <svg><use href="#icon-star"></use></svg><svg><use href="#icon-star"></use></svg><svg><use href="#icon-star"></use></svg><svg><use href="#icon-star"></use></svg><svg><use href="#icon-star"></use></svg>
+              </span>
+            </span>
+            <time class="review-date" datetime="2026-09-30">2026.09.30</time>
+          </div>
+          <p class="review-content">
+            배송도 빠르고 포장도 꼼꼼했어요. 꽂자마자 별도 설정 없이 바로 인식돼서 좋았고,
+            무광 블랙이라 지문도 잘 안 묻어납니다. 재구매 의사 있어요!
+          </p>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- 하단 푸터 -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 My Shop. All rights reserved.</p>
+      <p>고객센터 1234-5678 · 평일 09:00 ~ 18:00</p>
+    </div>
+  </footer>
+</body>
+</html>

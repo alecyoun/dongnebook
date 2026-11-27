@@ -1,0 +1,571 @@
+/* ===== 기본 설정 ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* 내용이 적어도 푸터가 화면 하단에 붙도록 */
+  font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  color: #222;
+  background-color: #f7f7f8;
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ===== 헤더 ===== */
+.site-header {
+  background-color: #fff;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #2d5bff;
+}
+
+.nav ul {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+}
+
+.nav a {
+  font-size: 0.95rem;
+  color: #555;
+  transition: color 0.2s;
+}
+
+.nav a:hover {
+  color: #2d5bff;
+}
+
+/* ===== 본문 ===== */
+main {
+  flex: 1; /* 남는 공간을 본문이 차지 */
+  padding-top: 48px;
+  padding-bottom: 48px;
+}
+
+.product {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+  padding: 40px;
+  background-color: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+.product-image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  border-radius: 12px;
+  background-color: #ffffff;
+}
+
+.product-info {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.product-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.product-name {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* ===== 별점 ===== */
+.product-rating {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.875rem;
+  line-height: 1;
+}
+
+.stars {
+  --star-size: 18px;
+  --star-gap: 2px;
+  position: relative;
+  display: inline-block;
+}
+
+.stars-base,
+.stars-fill {
+  display: flex;
+  gap: var(--star-gap);
+  white-space: nowrap;
+}
+
+.stars svg {
+  flex-shrink: 0;
+  width: var(--star-size);
+  height: var(--star-size);
+  fill: currentColor;
+}
+
+.stars-base {
+  color: #e0e0e0;
+}
+
+/* 채워진 별: 평점 비율만큼만 보이도록 너비를 잘라냄 */
+.stars-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(var(--rating) / 5 * 100%);
+  overflow: hidden;
+  color: #ffb400;
+}
+
+.rating-score {
+  margin-left: 2px;
+  font-weight: 700;
+  color: #222;
+}
+
+.rating-count {
+  color: #555;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: #ccc;
+}
+
+.rating-count:hover {
+  color: #2d5bff;
+}
+
+.rating-sales {
+  color: #888;
+}
+
+.product-description {
+  color: #555;
+  font-size: 1rem;
+}
+
+/* ===== 가격 ===== */
+.product-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  padding: 20px 0;
+  border-top: 1px solid #eee;
+  border-bottom: 1px solid #eee;
+  line-height: 1.1;
+}
+
+.price-discount {
+  color: #ff5a1f;
+  font-size: 1.75rem;
+  font-weight: 800;
+}
+
+.price-final {
+  color: #e53935;
+  font-size: 2.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.price-unit {
+  margin-left: 2px;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.price-original {
+  color: #999;
+  font-size: 1rem;
+}
+
+/* ===== 수량 선택 / 총 결제 금액 ===== */
+.product-quantity {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.quantity-row,
+.total-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.quantity-label {
+  font-weight: 700;
+  color: #222;
+}
+
+.quantity-stepper {
+  display: inline-flex;
+  align-items: stretch;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #fff;
+}
+
+.qty-btn {
+  width: 40px;
+  height: 40px;
+  font: inherit;
+  font-size: 1.25rem;
+  line-height: 1;
+  color: #555;
+  background-color: #fff;
+  border: 0;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.qty-btn:hover:not(:disabled) {
+  color: #2d5bff;
+  background-color: #f0f4ff;
+}
+
+.qty-btn:disabled {
+  color: #ccc;
+  cursor: not-allowed;
+}
+
+.qty-btn:focus-visible {
+  outline: 3px solid rgba(45, 91, 255, 0.4);
+  outline-offset: -3px;
+}
+
+.qty-value {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  font-weight: 700;
+  color: #222;
+  border-left: 1px solid #ddd;
+  border-right: 1px solid #ddd;
+}
+
+.total-label {
+  color: #555;
+}
+
+.total-price {
+  color: #222;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.quantity-note {
+  font-size: 0.8rem;
+  color: #999;
+}
+
+/* ===== 구매 버튼 ===== */
+.product-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.btn {
+  flex: 1;
+  min-height: 56px;
+  padding: 0 16px;
+  font: inherit;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s, transform 0.1s;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn:focus-visible {
+  outline: 3px solid rgba(45, 91, 255, 0.4);
+  outline-offset: 2px;
+}
+
+.btn-outline {
+  color: #2d5bff;
+  background-color: #fff;
+  border: 2px solid #2d5bff;
+}
+
+.btn-outline:hover {
+  background-color: #f0f4ff;
+}
+
+.btn-primary {
+  color: #fff;
+  background-color: #2d5bff;
+  border: 2px solid #2d5bff;
+}
+
+.btn-primary:hover {
+  background-color: #1e46d6;
+  border-color: #1e46d6;
+}
+
+/* ===== 고객 리뷰 ===== */
+.reviews {
+  margin-top: 32px;
+  padding: 40px;
+  background-color: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+.reviews-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #eee;
+}
+
+.reviews-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.reviews-summary {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  color: #888;
+  font-size: 0.875rem;
+}
+
+.reviews-average {
+  color: #222;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.reviews-average::before {
+  content: "★";
+  margin-right: 4px;
+  color: #ffb400;
+}
+
+.review-list {
+  list-style: none;
+}
+
+.review {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 24px 0;
+}
+
+.review + .review {
+  border-top: 1px solid #eee;
+}
+
+.review:last-child {
+  padding-bottom: 0;
+}
+
+.review-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  font-size: 0.875rem;
+  line-height: 1;
+}
+
+.review-author {
+  font-weight: 700;
+  color: #222;
+}
+
+/* 리뷰용 작은 별 */
+.stars-sm {
+  --star-size: 14px;
+  --star-gap: 1px;
+}
+
+.review-date {
+  color: #999;
+}
+
+.review-content {
+  color: #555;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+/* 화면에는 숨기고 스크린리더에만 읽히는 텍스트 */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ===== 푸터 ===== */
+.site-footer {
+  padding: 24px 0;
+  background-color: #222;
+  color: #aaa;
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.site-footer p + p {
+  margin-top: 4px;
+}
+
+/* ===== 반응형 (태블릿/모바일) ===== */
+@media (max-width: 768px) {
+  .header-inner {
+    flex-direction: column;
+    height: auto;
+    padding: 12px 0;
+    gap: 8px;
+  }
+
+  .nav ul {
+    gap: 16px;
+  }
+
+  /* 본문: 이미지가 화면 끝까지 꽉 차도록 여백 제거 */
+  main.container {
+    padding: 0;
+  }
+
+  .product {
+    grid-template-columns: 1fr; /* 이미지 위, 정보 아래로 세로 배치 */
+    gap: 0;
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  /* 상품 이미지: 화면 너비 가득, 크게 */
+  .product-image img {
+    border-radius: 0;
+    border-bottom: 1px solid #eee;
+  }
+
+  /* 상품 정보: 상품명 → 가격 → 수량 → 설명 → 버튼 순서로 세로 정렬 */
+  .product-info {
+    gap: 20px;
+    padding: 24px 20px 32px;
+  }
+
+  .product-heading     { order: 1; }
+  .product-price       { order: 2; }
+  .product-quantity    { order: 3; }
+  .product-description { order: 4; }
+  .product-actions     { order: 5; }
+
+  /* 수량 버튼: 터치하기 쉽게 조금 더 크게 */
+  .qty-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .product-name {
+    font-size: 1.5rem;
+  }
+
+  .product-price {
+    padding: 16px 0;
+  }
+
+  .price-discount {
+    font-size: 1.5rem;
+  }
+
+  .price-final {
+    font-size: 1.875rem;
+  }
+
+  .product-description {
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  /* 구매 버튼: 가로 전체 너비, 손가락으로 누르기 쉬운 큰 크기 */
+  .product-actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .btn {
+    flex: none;
+    width: 100%;
+    min-height: 58px;
+    font-size: 1.125rem;
+    border-radius: 12px;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* 리뷰: 상품 영역과 구분선으로 나누고 좌우 여백 맞춤 */
+  .reviews {
+    margin-top: 0;
+    padding: 28px 20px 40px;
+    border-top: 8px solid #f7f7f8;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .reviews-title {
+    font-size: 1.25rem;
+  }
+
+  .review {
+    padding: 20px 0;
+  }
+}

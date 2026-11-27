@@ -1,0 +1,398 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+  background: #f3f4f6;
+  color: #1f2937;
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* 헤더 */
+.header {
+  background: #1e2235;
+  color: #fff;
+}
+
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 18px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.nav a {
+  margin-left: 28px;
+  font-size: 15px;
+}
+
+/* 상품 영역 */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px 32px;
+}
+
+.product {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  padding: 48px;
+  display: flex;
+  gap: 56px;
+  align-items: center;
+}
+
+.product-image {
+  flex: 1;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+  padding: 24px;
+}
+
+.product-image img {
+  width: 100%;
+  display: block;
+}
+
+.product-info {
+  flex: 1;
+}
+
+.product-name {
+  font-size: 30px;
+  margin-bottom: 14px;
+}
+
+/* 별점 */
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #6b7280;
+  margin-bottom: 20px;
+}
+
+.stars {
+  color: #fbbf24;
+  font-size: 20px;
+  letter-spacing: 2px;
+}
+
+.rating-score {
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.product-desc {
+  font-size: 15px;
+  color: #374151;
+  margin-bottom: 14px;
+}
+
+.product-features {
+  margin: 0 0 24px 20px;
+  font-size: 14px;
+  color: #4b5563;
+}
+
+.product-features li {
+  margin: 4px 0;
+}
+
+/* 가격 */
+.price-box {
+  background: #f9fafb;
+  border-radius: 10px;
+  padding: 20px 22px;
+  margin-bottom: 24px;
+}
+
+.price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.discount-rate {
+  color: #dc2626;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.price {
+  font-size: 38px;
+  font-weight: 700;
+}
+
+.original-price {
+  color: #9ca3af;
+  text-decoration: line-through;
+  font-size: 18px;
+}
+
+.price-note {
+  margin-top: 6px;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+/* 수량 선택 */
+.order-box {
+  margin-bottom: 24px;
+}
+
+.quantity-row,
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.order-label {
+  font-size: 15px;
+  font-weight: 700;
+  color: #374151;
+}
+
+.quantity-control {
+  display: flex;
+  align-items: center;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.qty-btn {
+  width: 40px;
+  height: 40px;
+  background: #fff;
+  border: none;
+  font-size: 20px;
+  color: #1f2937;
+  cursor: pointer;
+}
+
+.qty-btn:hover:not(:disabled) {
+  background: #f3f4f6;
+}
+
+.qty-btn:disabled {
+  color: #d1d5db;
+  cursor: not-allowed;
+}
+
+.qty-value {
+  width: 48px;
+  line-height: 40px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 700;
+  border-left: 1px solid #d1d5db;
+  border-right: 1px solid #d1d5db;
+}
+
+.total-row {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.total-price {
+  font-size: 24px;
+  font-weight: 700;
+  color: #4f6ef7;
+}
+
+/* 버튼 */
+.buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.btn {
+  flex: 1;
+  padding: 16px 0;
+  font-size: 17px;
+  font-weight: 700;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-cart {
+  background: #fff;
+  color: #4f6ef7;
+  border: 2px solid #4f6ef7;
+}
+
+.btn-buy {
+  background: #4f6ef7;
+  color: #fff;
+  border: 2px solid #4f6ef7;
+}
+
+.btn:hover {
+  opacity: 0.9;
+}
+
+/* 고객 리뷰 */
+.reviews {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  padding: 40px 48px;
+  margin-top: 32px;
+}
+
+.reviews-header {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid #1f2937;
+}
+
+.reviews-title {
+  font-size: 22px;
+}
+
+.reviews-summary {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.review-list {
+  list-style: none;
+}
+
+.review {
+  padding: 22px 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.review:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.review-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.review-author {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.review-stars {
+  color: #fbbf24;
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+
+.star-empty {
+  color: #d1d5db;
+}
+
+.review-date {
+  margin-left: auto;
+  font-size: 13px;
+  color: #9ca3af;
+}
+
+.review-text {
+  font-size: 15px;
+  color: #374151;
+}
+
+/* 푸터 */
+.footer {
+  background: #1e2235;
+  color: #e5e7eb;
+  padding: 40px 32px 24px;
+}
+
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  gap: 64px;
+}
+
+.footer-col h2 {
+  font-size: 20px;
+  margin-bottom: 12px;
+  color: #fff;
+}
+
+.footer-col p {
+  font-size: 15px;
+  margin: 6px 0;
+}
+
+.copyright {
+  max-width: 1200px;
+  margin: 28px auto 0;
+  padding-top: 20px;
+  border-top: 1px solid #374151;
+  text-align: center;
+  font-size: 14px;
+  color: #9ca3af;
+}
+
+/* 모바일 화면 */
+@media (max-width: 768px) {
+  .header-inner {
+    padding: 14px 16px;
+  }
+
+  .container {
+    padding: 16px;
+  }
+
+  .product {
+    flex-direction: column;
+    padding: 20px;
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  .product-name {
+    font-size: 24px;
+  }
+
+  .price {
+    font-size: 30px;
+  }
+
+  .reviews {
+    padding: 24px 20px;
+    margin-top: 16px;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    gap: 24px;
+  }
+}
