@@ -8,7 +8,7 @@
 | 01-html-css | 3.2 | HTML과 CSS를 두 파일로 나눈 판매글 페이지 |
 | 02-basic-page | 3.3 | HTML과 CSS를 한 파일에 담은 기본 판매글 상세 페이지 |
 | 03-tailwind | 3.3 | Tailwind CSS로 바꾼 버전 (sample.png 필요) |
-| 04-rating-price-buttons | 3.4 | 동네·거래 상태, 가격, 판매자 정보, 찜하기·문의하기 버튼을 더한 버전 |
+| 04-status-price-buttons | 3.4 | 동네·거래 상태, 가격, 판매자 정보, 찜하기·문의하기 버튼을 더한 버전 |
 | 05-mobile | 3.6 | 모바일 화면에 맞춘 버전 |
 
 각 폴더의 index.html을 브라우저로 열면 됩니다. Tailwind CSS 버전은 인터넷에 연결된 상태에서 열어야 디자인이 보입니다.
