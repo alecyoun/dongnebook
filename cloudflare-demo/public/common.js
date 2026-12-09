@@ -20,7 +20,7 @@ function header(active) {
       : `<a class="btn green" href="/login">체험 로그인</a>`;
   }
   document.body.insertAdjacentHTML('afterbegin', `
-  <div class="demo-bar"><div class="inner"><span><b>책 『AI로 개발하기』</b>에서 한 단계씩 만드는 예제 서비스예요. 실제 거래는 되지 않고, 매일 새벽 4시에 처음 상태로 돌아가요.</span><a href="https://technote.wiki" target="_blank" rel="noopener">기술노트 알렉 →</a></div></div>
+  <div class="demo-bar"><div class="inner"><span><b>책 『AI로 진짜 서비스 만들기』</b>에서 한 단계씩 만드는 예제 서비스예요. 실제 거래는 되지 않고, 매일 새벽 4시에 처음 상태로 돌아가요.</span><a href="https://technote.wiki" target="_blank" rel="noopener">기술노트 알렉 →</a></div></div>
   <header class="header"><div class="inner">
     <a class="logo" href="/"><span class="mark">동</span>동네북</a>
     <nav class="nav">

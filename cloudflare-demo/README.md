@@ -1,6 +1,6 @@
 # 동네북 데모 (Cloudflare 버전)
 
-책 『AI로 개발하기』에서 만든 동네북을 Cloudflare에 올린 데모 소스입니다. 완성된 모습은 https://dongne.technote.wiki 에서 볼 수 있습니다.
+책 『AI로 진짜 서비스 만들기』에서 만든 동네북을 Cloudflare에 올린 데모 소스입니다. 완성된 모습은 https://dongne.technote.wiki 에서 볼 수 있습니다.
 
 책에서는 Node.js(Express) 서버와 SQLite로 만들고 클라우드 서버(Lightsail)에 배포했습니다. 이 폴더는 같은 기능을 Cloudflare Workers로 옮긴 것입니다. 주소와 응답 모양은 책의 서버와 같게 두었습니다.
 

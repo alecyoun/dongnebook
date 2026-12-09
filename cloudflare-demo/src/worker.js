@@ -1,4 +1,4 @@
-// 동네북 데모(dongne.technote.wiki): 책 『AI로 개발하기』 예제 서버(Express + SQLite)를 Cloudflare Worker + D1 + R2로 옮긴 것.
+// 동네북 데모(dongne.technote.wiki): 책 『AI로 진짜 서비스 만들기』 예제 서버(Express + SQLite)를 Cloudflare Worker + D1 + R2로 옮긴 것.
 // 주소와 응답 모양은 책의 서버와 같게 두고, 데모용으로 체험 계정 로그인·AI 하루 한도·매일 초기화만 더했습니다.
 import { SEED_SQL, DEMO_ACCOUNTS, DEMO_PASSWORD } from './seed.js';
 import HELP from './help.js';
@@ -255,7 +255,7 @@ async function handle(req, env) {
         messages: [
           { role: 'system', content: '너는 동네북의 친절한 도우미야. 이용 방법과 안전한 거래 수칙을 안내하고, 모르는 내용은 모른다고 답해. '
             + '아래 안내문을 참고해서 3~5문장으로 짧게 답하고, 특정 거래가 사기인지 단정하지 마. 안내문에 없는 분쟁, 피해, 환불 문의는 데모라 처리할 수 없다고 안내해. '
-            + '이 사이트는 책 『AI로 개발하기』의 예제를 체험해 보는 데모라서 실제 거래는 되지 않아.\n\n' + HELP },
+            + '이 사이트는 책 『AI로 진짜 서비스 만들기』의 예제를 체험해 보는 데모라서 실제 거래는 되지 않아.\n\n' + HELP },
           { role: 'user', content: q },
         ],
       });
