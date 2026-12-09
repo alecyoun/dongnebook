@@ -1,4 +1,3 @@
-/* Reset */
 * {
     margin: 0;
     padding: 0;
@@ -6,11 +5,11 @@
 }
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    color: #333;
+    font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    color: #1f2937;
+    background-color: #f9fafb;
 }
 
-/* Header */
 .header {
     display: flex;
     justify-content: space-between;
@@ -20,21 +19,23 @@ body {
     color: #ffffff;
 }
 
-.header ul {
-    list-style: none;
-    display: flex;
-    gap: 20px;
+.logo {
+    font-size: 24px;
 }
 
-.header a {
+.header nav ul {
+    display: flex;
+    gap: 24px;
+    list-style: none;
+}
+
+.header nav a {
     color: #ffffff;
     text-decoration: none;
 }
 
-/* Main */
 .main {
-    padding: 80px 40px;
-    background-color: #f9fafb;
+    padding: 60px 40px;
 }
 
 .product {
@@ -46,29 +47,28 @@ body {
 }
 
 .product-image {
-    width: 400px;
+    width: 420px;
+    height: 320px;
+    object-fit: cover;
+    background-color: #e5e7eb;
     border-radius: 8px;
 }
 
-.product-info {
-    flex: 1;
-}
-
 .product-name {
-    font-size: 32px;
-    margin-bottom: 20px;
+    font-size: 28px;
+    margin-bottom: 16px;
 }
 
 .product-description {
-    font-size: 18px;
-    margin-bottom: 30px;
-    line-height: 1.6;
+    line-height: 1.7;
+    color: #4b5563;
+    margin-bottom: 20px;
 }
 
 .product-price {
-    font-size: 28px;
+    font-size: 24px;
     font-weight: bold;
-    margin-bottom: 30px;
+    margin-bottom: 24px;
 }
 
 .buy-button {
@@ -85,8 +85,9 @@ body {
     background-color: #1e40af;
 }
 
-/* Footer */
 .footer {
     text-align: center;
-    padding: 20px;
+    padding: 30px;
+    color: #6b7280;
+    font-size: 14px;
 }

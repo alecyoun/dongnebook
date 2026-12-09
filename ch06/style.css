@@ -1,398 +1,64 @@
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
-  background: #f3f4f6;
-  color: #1f2937;
-  line-height: 1.6;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-/* 헤더 */
-.header {
-  background: #1e2235;
-  color: #fff;
-}
-
-.header-inner {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 18px 32px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.logo {
-  font-size: 26px;
-  font-weight: 700;
-}
-
-.nav a {
-  margin-left: 28px;
-  font-size: 15px;
-}
-
-/* 상품 영역 */
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 48px 32px;
-}
-
-.product {
-  background: #fff;
-  border-radius: 12px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
-  padding: 48px;
-  display: flex;
-  gap: 56px;
-  align-items: center;
-}
-
-.product-image {
-  flex: 1;
-  background: #fff;
-  border-radius: 12px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
-  padding: 24px;
-}
-
-.product-image img {
-  width: 100%;
-  display: block;
-}
-
-.product-info {
-  flex: 1;
-}
-
-.product-name {
-  font-size: 30px;
-  margin-bottom: 14px;
-}
-
-/* 별점 */
-.rating {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 14px;
-  color: #6b7280;
-  margin-bottom: 20px;
-}
-
-.stars {
-  color: #fbbf24;
-  font-size: 20px;
-  letter-spacing: 2px;
-}
-
-.rating-score {
-  font-weight: 700;
-  color: #1f2937;
-}
-
-.product-desc {
-  font-size: 15px;
-  color: #374151;
-  margin-bottom: 14px;
-}
-
-.product-features {
-  margin: 0 0 24px 20px;
-  font-size: 14px;
-  color: #4b5563;
-}
-
-.product-features li {
-  margin: 4px 0;
-}
-
-/* 가격 */
-.price-box {
-  background: #f9fafb;
-  border-radius: 10px;
-  padding: 20px 22px;
-  margin-bottom: 24px;
-}
-
-.price-row {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-}
-
-.discount-rate {
-  color: #dc2626;
-  font-size: 28px;
-  font-weight: 700;
-}
-
-.price {
-  font-size: 38px;
-  font-weight: 700;
-}
-
-.original-price {
-  color: #9ca3af;
-  text-decoration: line-through;
-  font-size: 18px;
-}
-
-.price-note {
-  margin-top: 6px;
-  font-size: 14px;
-  color: #6b7280;
-}
-
-/* 수량 선택 */
-.order-box {
-  margin-bottom: 24px;
-}
-
-.quantity-row,
-.total-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.order-label {
-  font-size: 15px;
-  font-weight: 700;
-  color: #374151;
-}
-
-.quantity-control {
-  display: flex;
-  align-items: center;
-  border: 1px solid #d1d5db;
-  border-radius: 6px;
-  overflow: hidden;
-}
-
-.qty-btn {
-  width: 40px;
-  height: 40px;
-  background: #fff;
-  border: none;
-  font-size: 20px;
-  color: #1f2937;
-  cursor: pointer;
-}
-
-.qty-btn:hover:not(:disabled) {
-  background: #f3f4f6;
-}
-
-.qty-btn:disabled {
-  color: #d1d5db;
-  cursor: not-allowed;
-}
-
-.qty-value {
-  width: 48px;
-  line-height: 40px;
-  text-align: center;
-  font-size: 16px;
-  font-weight: 700;
-  border-left: 1px solid #d1d5db;
-  border-right: 1px solid #d1d5db;
-}
-
-.total-row {
-  margin-top: 16px;
-  padding-top: 16px;
-  border-top: 1px solid #e5e7eb;
-}
-
-.total-price {
-  font-size: 24px;
-  font-weight: 700;
-  color: #4f6ef7;
-}
-
-/* 버튼 */
-.buttons {
-  display: flex;
-  gap: 12px;
-}
-
-.btn {
-  flex: 1;
-  padding: 16px 0;
-  font-size: 17px;
-  font-weight: 700;
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-.btn-cart {
-  background: #fff;
-  color: #4f6ef7;
-  border: 2px solid #4f6ef7;
-}
-
-.btn-buy {
-  background: #4f6ef7;
-  color: #fff;
-  border: 2px solid #4f6ef7;
-}
-
-.btn:hover {
-  opacity: 0.9;
-}
-
-/* 고객 리뷰 */
-.reviews {
-  background: #fff;
-  border-radius: 12px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
-  padding: 40px 48px;
-  margin-top: 32px;
-}
-
-.reviews-header {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  padding-bottom: 16px;
-  border-bottom: 2px solid #1f2937;
-}
-
-.reviews-title {
-  font-size: 22px;
-}
-
-.reviews-summary {
-  font-size: 14px;
-  color: #6b7280;
-}
-
-.review-list {
-  list-style: none;
-}
-
-.review {
-  padding: 22px 0;
-  border-bottom: 1px solid #e5e7eb;
-}
-
-.review:last-child {
-  border-bottom: none;
-  padding-bottom: 0;
-}
-
-.review-meta {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 8px;
-}
-
-.review-author {
-  font-size: 15px;
-  font-weight: 700;
-}
-
-.review-stars {
-  color: #fbbf24;
-  font-size: 16px;
-  letter-spacing: 1px;
-}
-
-.star-empty {
-  color: #d1d5db;
-}
-
-.review-date {
-  margin-left: auto;
-  font-size: 13px;
-  color: #9ca3af;
-}
-
-.review-text {
-  font-size: 15px;
-  color: #374151;
-}
-
-/* 푸터 */
-.footer {
-  background: #1e2235;
-  color: #e5e7eb;
-  padding: 40px 32px 24px;
-}
-
-.footer-inner {
-  max-width: 1200px;
-  margin: 0 auto;
-  display: flex;
-  gap: 64px;
-}
-
-.footer-col h2 {
-  font-size: 20px;
-  margin-bottom: 12px;
-  color: #fff;
-}
-
-.footer-col p {
-  font-size: 15px;
-  margin: 6px 0;
-}
-
-.copyright {
-  max-width: 1200px;
-  margin: 28px auto 0;
-  padding-top: 20px;
-  border-top: 1px solid #374151;
-  text-align: center;
-  font-size: 14px;
-  color: #9ca3af;
-}
-
-/* 모바일 화면 */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; color: #1f2937; background: #f9fafb; }
+.site-header { background: #ffffff; border-bottom: 1px solid #e5e7eb; }
+.header-inner { max-width: 1080px; margin: 0 auto; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; }
+.logo { font-size: 22px; font-weight: 800; color: #ea580c; text-decoration: none; }
+.nav a { margin-left: 24px; color: #4b5563; text-decoration: none; font-size: 15px; }
+.main { max-width: 1080px; margin: 40px auto; padding: 0 24px; }
+.post { display: flex; gap: 48px; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 32px; }
+.post-photo { flex: 1; min-height: 360px; background: #f3f4f6; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #9ca3af; overflow: hidden; }
+.post-photo img { width: 100%; height: 100%; object-fit: cover; }
+.post-info { flex: 1; display: flex; flex-direction: column; gap: 14px; }
+.post-title { font-size: 26px; font-weight: 700; }
+.post-desc { color: #4b5563; line-height: 1.7; }
+.post-price { font-size: 26px; font-weight: 800; color: #111827; }
+.btn-ask { height: 52px; border: none; border-radius: 8px; background: #ea580c; color: #fff; font-size: 16px; font-weight: 600; cursor: pointer; }
+.site-footer { text-align: center; color: #9ca3af; font-size: 13px; padding: 32px 0; }
+.meta { display: flex; align-items: center; gap: 8px; font-size: 14px; color: #6b7280; }
+.badge { padding: 2px 8px; border-radius: 999px; font-weight: 600; font-size: 13px; }
+.badge.selling { background: #dcfce7; color: #15803d; }
+.badge.reserved { background: #fef3c7; color: #b45309; }
+.badge.done { background: #e5e7eb; color: #4b5563; }
+.price-note { font-size: 13px; color: #6b7280; margin-top: -8px; }
+.seller { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid #e5e7eb; border-radius: 10px; }
+.avatar { width: 40px; height: 40px; border-radius: 50%; background: #e5e7eb; }
+.seller-name { font-weight: 600; }
+.seller-town { font-size: 13px; color: #6b7280; }
+.actions { display: flex; gap: 12px; margin-top: 8px; }
+.btn-like { flex: 1; height: 56px; border: 1.5px solid #ea580c; border-radius: 8px; background: #fff; color: #ea580c; font-size: 16px; font-weight: 600; cursor: pointer; }
+.actions .btn-ask { flex: 2; height: 56px; }
+.overlay { position: fixed; inset: 0; background: rgba(17, 24, 39, .5); display: none; align-items: center; justify-content: center; }
+.overlay.show { display: flex; }
+.popup { width: 420px; background: #fff; border-radius: 16px; padding: 24px; box-shadow: 0 20px 40px rgba(0,0,0,.2); }
+.popup h3 { font-size: 18px; margin-bottom: 4px; }
+.popup .sub { font-size: 13px; color: #6b7280; margin-bottom: 14px; }
+.popup textarea { width: 100%; height: 110px; border: 1px solid #d1d5db; border-radius: 10px; padding: 12px; font: inherit; font-size: 14px; resize: none; }
+.popup .row { display: flex; gap: 10px; margin-top: 14px; }
+.popup .row button { flex: 1; height: 44px; border-radius: 8px; font-size: 15px; cursor: pointer; }
+.btn-cancel { border: 1px solid #d1d5db; background: #fff; }
+.btn-send { border: none; background: #ea580c; color: #fff; font-weight: 600; }
 @media (max-width: 768px) {
-  .header-inner {
-    padding: 14px 16px;
-  }
-
-  .container {
-    padding: 16px;
-  }
-
-  .product {
-    flex-direction: column;
-    padding: 20px;
-    gap: 24px;
-    align-items: stretch;
-  }
-
-  .product-name {
-    font-size: 24px;
-  }
-
-  .price {
-    font-size: 30px;
-  }
-
-  .reviews {
-    padding: 24px 20px;
-    margin-top: 16px;
-  }
-
-  .footer-inner {
-    flex-direction: column;
-    gap: 24px;
-  }
+  .header-inner { padding: 12px 16px; }
+  .nav a { margin-left: 14px; font-size: 14px; }
+  .main { margin: 0; padding: 0; }
+  .post { flex-direction: column; gap: 0; border: none; border-radius: 0; padding: 0; }
+  .post-photo { min-height: auto; aspect-ratio: 1 / 1; border-radius: 0; }
+  .post-info { padding: 20px 16px 110px; }
+  .actions { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid #e5e7eb; padding: 12px 16px; margin: 0; }
+  .btn-like, .actions .btn-ask { height: 56px; }
+  .popup { width: calc(100% - 32px); }
 }
+
+.btn-offer { margin-left: 8px; padding: 4px 10px; border: 1px solid #ea580c; border-radius: 999px; background: #fff; color: #ea580c; font-size: 12px; cursor: pointer; }
+.inquiries { max-width: 1080px; margin: 24px auto 0; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px 32px; }
+.inquiries h2 { font-size: 18px; margin-bottom: 8px; }
+.inq-list { list-style: none; }
+.inq-list li { padding: 14px 0; border-top: 1px solid #f1f5f9; }
+.inq-meta { font-size: 13px; color: #6b7280; }
+.inq-q { margin-top: 4px; }
+.inq-a { margin-top: 8px; padding: 10px 12px; background: #fff7ed; border-radius: 8px; font-size: 14px; }
+.inq-a span { font-weight: 700; color: #c2410c; margin-right: 6px; }
+.inq-a.waiting { background: #f3f4f6; color: #6b7280; }
+.popup input { width: 100%; height: 44px; border: 1px solid #d1d5db; border-radius: 10px; padding: 0 12px; font: inherit; }
+.offer-msg { min-height: 20px; margin-top: 8px; font-size: 13px; color: #dc2626; }
+@media (max-width: 768px) { .inquiries { margin: 0; border-radius: 0; border-left: none; border-right: none; padding: 20px 16px 120px; } }

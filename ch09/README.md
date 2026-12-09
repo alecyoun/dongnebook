@@ -1,13 +1,14 @@
-# 9장 예제: 모바일 앱 만들기
+# 9장 예제: 중고거래 기능 구현하기 (판매자에게 문의하기)
 
-리액트 네이티브(Expo)로 만든 동네북 앱 `shop_app`입니다.
+8장의 백엔드에 문의 기능을 더한 버전입니다. 문의 테이블(inquiries)과 문의 등록·조회·답변 API, 판매글 상세 화면의 문의 목록, 내 정보 화면의 답변 칸이 들어 있습니다.
 
 실행 방법
 
 ```
-cd shop_app
+cd inquiry
 npm install
-npx expo start
+STAGE=10 npm start          # macOS, Linux
+$env:STAGE=10; npm start    # 윈도우 PowerShell
 ```
 
-휴대폰의 Expo Go 앱으로 QR 코드를 읽어 실행합니다. 서버 주소는 `shop_app/config.js`의 `API_BASE_URL`에서 바꿉니다. 휴대폰에서 실행할 때는 `localhost` 대신 서버를 켠 컴퓨터의 IP 주소를 적어야 합니다.
+브라우저에서 http://localhost:3000 에 접속해 판매자와 구매자 계정을 하나씩 만든 뒤, 구매자로 문의를 보내고 판매자의 [내 정보]에서 답변해 보세요.

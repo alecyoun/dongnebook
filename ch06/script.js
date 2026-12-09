@@ -1,62 +1,35 @@
-// 상품 상세 페이지의 버튼 동작
-const PRODUCT_NAME = '기계식 키보드 Pro RGB';
-const UNIT_PRICE = 149000;
-const MIN_QUANTITY = 1;
-const MAX_QUANTITY = 10;
+document.getElementById('likeBtn').addEventListener('click', function () {
+  alert('관심 목록에 담았습니다.');
+});
+var overlay = document.getElementById('askOverlay');
+document.getElementById('askBtn').addEventListener('click', function () {
+  overlay.classList.add('show');
+});
+document.getElementById('cancelBtn').addEventListener('click', function () {
+  overlay.classList.remove('show');
+});
+document.getElementById('sendBtn').addEventListener('click', function () {
+  alert('판매자에게 문의를 보냈습니다.');
+  overlay.classList.remove('show');
+});
 
-const cartButton = document.getElementById('btn-cart');
-const buyButton = document.getElementById('btn-buy');
-const minusButton = document.getElementById('btn-qty-minus');
-const plusButton = document.getElementById('btn-qty-plus');
-const quantityText = document.getElementById('qty-value');
-const totalPriceText = document.getElementById('total-price');
-
-let quantity = MIN_QUANTITY;
-
-// 숫자를 ₩149,000 형태로 바꾼다
-function formatPrice(amount) {
-  return '₩' + amount.toLocaleString('ko-KR');
-}
-
-// 현재 수량에 맞춰 수량, 총 결제 금액, 버튼 상태를 갱신한다
-function updateOrder() {
-  quantityText.textContent = quantity;
-  totalPriceText.textContent = formatPrice(UNIT_PRICE * quantity);
-  minusButton.disabled = quantity <= MIN_QUANTITY;
-  plusButton.disabled = quantity >= MAX_QUANTITY;
-}
-
-// 수량 줄이기 버튼
-minusButton.addEventListener('click', function () {
-  if (quantity > MIN_QUANTITY) {
-    quantity -= 1;
-    updateOrder();
+var PRICE = 35000;
+var offerOverlay = document.getElementById('offerOverlay');
+var offerInput = document.getElementById('offerInput');
+var offerMsg = document.getElementById('offerMsg');
+document.getElementById('offerBtn').addEventListener('click', function () {
+  offerInput.value = ''; offerMsg.textContent = '';
+  offerOverlay.classList.add('show');
+});
+document.getElementById('offerCancel').addEventListener('click', function () {
+  offerOverlay.classList.remove('show');
+});
+document.getElementById('offerSend').addEventListener('click', function () {
+  var v = Number(offerInput.value);
+  if (!v || v < PRICE * 0.5 || v >= PRICE) {
+    offerMsg.textContent = '판매 가격의 50% 이상, 판매 가격 미만으로 입력해 주세요.';
+    return;
   }
+  alert(PRICE.toLocaleString() + '원짜리 물건에 ' + v.toLocaleString() + '원을 제안했습니다.');
+  offerOverlay.classList.remove('show');
 });
-
-// 수량 늘리기 버튼
-plusButton.addEventListener('click', function () {
-  if (quantity < MAX_QUANTITY) {
-    quantity += 1;
-    updateOrder();
-  }
-});
-
-// 장바구니 담기 버튼
-cartButton.addEventListener('click', function () {
-  alert('장바구니에 상품을 담았습니다.');
-});
-
-// 바로구매 버튼
-buyButton.addEventListener('click', function () {
-  const message =
-    PRODUCT_NAME + ' 상품을 구매하시겠습니까?\n\n' +
-    '수량: ' + quantity + '개\n' +
-    '총 결제 금액: ' + formatPrice(UNIT_PRICE * quantity);
-  const ok = confirm(message);
-  if (ok) {
-    alert('구매가 완료되었습니다.');
-  }
-});
-
-updateOrder();

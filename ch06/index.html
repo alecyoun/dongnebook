@@ -2,152 +2,72 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>기계식 키보드 Pro RGB - 상품 상세</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>동네북 - 판매글 상세</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="header">
+  <header class="site-header">
     <div class="header-inner">
-      <a href="#" class="logo">쇼핑몰</a>
-      <nav class="nav">
-        <a href="#">홈</a>
-        <a href="#">상품</a>
-        <a href="#">고객센터</a>
-      </nav>
+      <a class="logo" href="#">동네북</a>
+      <nav class="nav"><a href="#">홈</a><a href="#">글쓰기</a><a href="#">내 정보</a></nav>
     </div>
   </header>
-
-  <main class="container">
-    <section class="product">
-      <div class="product-image">
-        <img src="sample.png" alt="기계식 키보드 Pro RGB">
-      </div>
-
-      <div class="product-info">
-        <h1 class="product-name">기계식 키보드 Pro RGB</h1>
-
-        <div class="rating">
-          <span class="stars">★★★★★</span>
-          <span class="rating-score">4.5</span>
-          <span class="rating-count">(127)</span>
-          <span class="rating-sold">· 100+ 구매</span>
-        </div>
-
-        <p class="product-desc">
-          체리 MX 브라운 스위치를 탑재한 기계식 키보드로 부드러운 타이핑감을 제공합니다.
-          RGB 백라이트와 USB-C/블루투스 5.0 듀얼 연결을 지원합니다.
-        </p>
-
-        <ul class="product-features">
-          <li>체리 MX 브라운 스위치</li>
-          <li>RGB 백라이트 (16.8백만 색상)</li>
-          <li>USB-C 유선 / 블루투스 5.0 무선</li>
-          <li>멀티 디바이스 페어링 (최대 3대)</li>
-          <li>알루미늄 프레임</li>
-        </ul>
-
-        <div class="price-box">
-          <div class="price-row">
-            <span class="discount-rate">21%</span>
-            <span class="price">₩149,000</span>
-            <span class="original-price">₩189,000</span>
-          </div>
-          <p class="price-note">무료배송 | 30일 무료 반품 | 2년 품질보증</p>
-        </div>
-
-        <div class="order-box">
-          <div class="quantity-row">
-            <span class="order-label">수량</span>
-            <div class="quantity-control">
-              <button type="button" class="qty-btn" id="btn-qty-minus" aria-label="수량 줄이기">−</button>
-              <span class="qty-value" id="qty-value" aria-live="polite">1</span>
-              <button type="button" class="qty-btn" id="btn-qty-plus" aria-label="수량 늘리기">+</button>
-            </div>
-          </div>
-          <div class="total-row">
-            <span class="order-label">총 결제 금액</span>
-            <span class="total-price" id="total-price">₩149,000</span>
-          </div>
-        </div>
-
-        <div class="buttons">
-          <button type="button" class="btn btn-cart" id="btn-cart">장바구니 담기</button>
-          <button type="button" class="btn btn-buy" id="btn-buy">바로구매</button>
+  <main class="main">
+    <section class="post">
+      <div class="post-photo"><img src="sample.png" alt="무선 키보드 사진"></div>
+      <div class="post-info">
+        <div class="meta"><span>역삼동</span><span class="badge selling">판매 중</span><span>· 3일 전</span></div>
+        <h1 class="post-title">무선 키보드 (거의 새것)</h1>
+        <p class="post-price">35,000원</p>
+        <p class="price-note">가격 제안 가능 <button class="btn-offer" id="offerBtn">가격 제안하기</button></p>
+        <p class="post-desc">작년에 산 무선 키보드입니다. 몇 번 쓰지 않아 상태가 아주 좋고 키 눌림도 부드럽습니다. 수신기와 설명서도 함께 드려요. 역삼역 근처에서 직접 거래합니다.</p>
+        <div class="seller"><div class="avatar"></div><div><p class="seller-name">역삼이웃</p><p class="seller-town">역삼동</p></div></div>
+        <div class="actions">
+          <button class="btn-like" id="likeBtn">찜하기</button>
+          <button class="btn-ask" id="askBtn">판매자에게 문의하기</button>
         </div>
       </div>
     </section>
-
-    <section class="reviews">
-      <div class="reviews-header">
-        <h2 class="reviews-title">구매 후기</h2>
-        <span class="reviews-summary">
-          <span class="rating-score">4.5</span> / 5 · 127개 리뷰
-        </span>
-      </div>
-
-      <ul class="review-list">
-        <li class="review">
-          <div class="review-meta">
-            <span class="review-author">김민준</span>
-            <span class="review-stars" aria-label="별점 5점">★★★★★</span>
-            <span class="review-date">2024.05.12</span>
-          </div>
-          <p class="review-text">
-            타이핑감이 정말 부드럽고 소음도 생각보다 크지 않아서 사무실에서 쓰기 좋습니다.
-            알루미늄 프레임이라 묵직하고 고급스러워요.
-          </p>
+    <section class="inquiries">
+      <h2>이웃들의 문의</h2>
+      <ul class="inq-list">
+        <li>
+          <div class="inq-meta"><b>대치동새내기</b> · 2026-12-07</div>
+          <p class="inq-q">아직 판매 중인가요? 주말에 역삼역에서 거래 가능할까요?</p>
+          <p class="inq-a"><span>판매자 답변</span> 네, 판매 중입니다. 토요일 오후 3시 괜찮으세요?</p>
         </li>
-
-        <li class="review">
-          <div class="review-meta">
-            <span class="review-author">이서연</span>
-            <span class="review-stars" aria-label="별점 4점">★★★★<span class="star-empty">★</span></span>
-            <span class="review-date">2024.04.28</span>
-          </div>
-          <p class="review-text">
-            블루투스로 노트북과 태블릿을 번갈아 연결해서 쓰는데 전환이 빨라서 편합니다.
-            다만 배터리가 조금 더 오래가면 좋겠어요.
-          </p>
+        <li>
+          <div class="inq-meta"><b>논현동주민</b> · 2026-12-08</div>
+          <p class="inq-q">맥북에서도 연결되나요?</p>
+          <p class="inq-a"><span>판매자 답변</span> 블루투스로 맥북에서도 잘 됩니다.</p>
         </li>
-
-        <li class="review">
-          <div class="review-meta">
-            <span class="review-author">박지훈</span>
-            <span class="review-stars" aria-label="별점 5점">★★★★★</span>
-            <span class="review-date">2024.04.03</span>
-          </div>
-          <p class="review-text">
-            RGB 백라이트가 예쁘고 밝기 조절도 세밀하게 됩니다.
-            배송도 빨랐고 포장 상태도 좋았습니다. 추천합니다!
-          </p>
+        <li>
+          <div class="inq-meta"><b>삼성동이웃</b> · 2026-12-09</div>
+          <p class="inq-q">키보드 덮개도 함께 주시나요?</p>
+          <p class="inq-a waiting">아직 답변이 없습니다.</p>
         </li>
       </ul>
     </section>
   </main>
-
-  <footer class="footer">
-    <div class="footer-inner">
-      <div class="footer-col">
-        <h2>고객센터</h2>
-        <p>전화: 1588-0000</p>
-        <p>이메일: support@shoppingmall.com</p>
-      </div>
-      <div class="footer-col">
-        <h2>회사정보</h2>
-        <p>주소: 서울특별시 강남구 테헤란로 123</p>
-        <p>사업자등록번호: 123-45-67890</p>
-      </div>
-      <div class="footer-col">
-        <h2>소셜 미디어</h2>
-        <p>페이스북</p>
-        <p>인스타그램</p>
-        <p>트위터</p>
-      </div>
+  <footer class="site-footer">© 2026 동네북. 이웃과 함께하는 동네 중고거래</footer>
+  <div class="overlay" id="askOverlay">
+    <div class="popup">
+      <h3>판매자에게 문의하기</h3>
+      <p class="sub">무선 키보드 · 역삼이웃</p>
+      <textarea id="askText" placeholder="궁금한 점을 적어 주세요."></textarea>
+      <div class="row"><button class="btn-cancel" id="cancelBtn">취소</button><button class="btn-send" id="sendBtn">보내기</button></div>
     </div>
-    <p class="copyright">© 2024 쇼핑몰. All rights reserved.</p>
-  </footer>
-
+  </div>
+  <div class="overlay" id="offerOverlay">
+    <div class="popup">
+      <h3>가격 제안하기</h3>
+      <p class="sub">판매 가격 35,000원 · 17,500원 이상, 35,000원 미만으로 제안할 수 있어요.</p>
+      <input id="offerInput" type="number" placeholder="제안할 금액(원)">
+      <p class="offer-msg" id="offerMsg"></p>
+      <div class="row"><button class="btn-cancel" id="offerCancel">취소</button><button class="btn-send" id="offerSend">제안 보내기</button></div>
+    </div>
+  </div>
   <script src="script.js"></script>
 </body>
 </html>

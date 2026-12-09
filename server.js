@@ -1,6 +1,6 @@
 // 동네북(동네 중고거래) - 책 8장 캡처용 서버
 // STAGE: 1 메모리  2 이미지  3 SQLite(shop.db)  4 조회 API 정리  5 동네북 화면(동네·거래 상태)
-//        6 Swagger  7 회원 가입 화면(아직 API 없음)  8 회원 가입/로그인 API  9 판매자 연결 + 소셜 로그인 버튼
+//        6 Swagger  7 회원 가입 화면(아직 API 없음)  8 회원 가입/로그인 API  9 판매자 연결 + 소셜 로그인 버튼  10 문의(9장)
 require('dotenv').config({ quiet: true });
 const express = require('express');
 const path = require('path');
@@ -176,6 +176,47 @@ app.delete('/api/products/:id', (req, res) => {
   store.remove(cur.id);
   res.json({ message: '상품이 삭제되었습니다.' });
 });
+
+// ---------- 문의(9장) ----------
+if (STAGE >= 10) {
+  db.exec(`CREATE TABLE IF NOT EXISTS inquiries (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    product_id INTEGER NOT NULL REFERENCES products(id),
+    buyer_id INTEGER NOT NULL REFERENCES users(id),
+    content TEXT NOT NULL,
+    answer TEXT,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    answered_at DATETIME
+  )`);
+  const q = (r) => ({ id: r.id, productId: r.product_id, productName: r.product_name, buyerNickname: r.buyer_nickname, content: r.content, answer: r.answer, createdAt: r.created_at, answeredAt: r.answered_at });
+  const SELQ = 'SELECT i.*, u.nickname AS buyer_nickname, p.name AS product_name, p.seller_id FROM inquiries i JOIN users u ON u.id = i.buyer_id JOIN products p ON p.id = i.product_id';
+  app.get('/api/products/:id/inquiries', (req, res) => {
+    res.json(db.prepare(SELQ + ' WHERE i.product_id = ? ORDER BY i.id DESC').all(Number(req.params.id)).map(q));
+  });
+  app.post('/api/products/:id/inquiries', (req, res) => {
+    const u = me(req); if (!u) return res.status(401).json({ error: '로그인이 필요합니다.' });
+    const prod = store.get(Number(req.params.id)); if (!prod) return res.status(404).json({ error: '판매글을 찾을 수 없습니다.' });
+    if (prod.sellerId === u.id) return res.status(400).json({ error: '내 판매글에는 문의할 수 없습니다.' });
+    const content = String((req.body || {}).content || '').trim();
+    if (!content) return res.status(400).json({ error: '문의 내용을 입력해 주세요.' });
+    const r = db.prepare('INSERT INTO inquiries (product_id, buyer_id, content) VALUES (?, ?, ?)').run(prod.id, u.id, content);
+    res.status(201).json(q(db.prepare(SELQ + ' WHERE i.id = ?').get(Number(r.lastInsertRowid))));
+  });
+  app.get('/api/me/inquiries', (req, res) => {
+    const u = me(req); if (!u) return res.status(401).json({ error: '로그인이 필요합니다.' });
+    res.json(db.prepare(SELQ + ' WHERE p.seller_id = ? ORDER BY i.answer IS NOT NULL, i.id DESC').all(u.id).map(q));
+  });
+  app.put('/api/inquiries/:id/answer', (req, res) => {
+    const u = me(req); if (!u) return res.status(401).json({ error: '로그인이 필요합니다.' });
+    const r = db.prepare(SELQ + ' WHERE i.id = ?').get(Number(req.params.id));
+    if (!r) return res.status(404).json({ error: '문의를 찾을 수 없습니다.' });
+    if (r.seller_id !== u.id) return res.status(403).json({ error: '내 판매글의 문의에만 답변할 수 있습니다.' });
+    const answer = String((req.body || {}).answer || '').trim();
+    if (!answer) return res.status(400).json({ error: '답변 내용을 입력해 주세요.' });
+    db.prepare('UPDATE inquiries SET answer = ?, answered_at = CURRENT_TIMESTAMP WHERE id = ?').run(answer, r.id);
+    res.json(q(db.prepare(SELQ + ' WHERE i.id = ?').get(r.id)));
+  });
+}
 
 // ---------- 회원 API ----------
 if (STAGE >= 8) {
