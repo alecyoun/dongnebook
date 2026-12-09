@@ -19,35 +19,43 @@
       <div class="post-info">
         <div class="meta"><span>역삼동</span><span class="badge selling">판매 중</span><span>· 3일 전</span></div>
         <h1 class="post-title">무선 키보드 (거의 새것)</h1>
-        <p class="post-price">35,000원</p>
-        <p class="price-note">가격 제안 가능 <button class="btn-offer" id="offerBtn">가격 제안하기</button></p>
+        <p class="post-price" data-price="35000">35,000원</p>
+        <div class="price-row">
+          <p class="price-note">가격 제안 가능</p>
+          <button class="btn-offer" id="offerBtn">가격 제안하기</button>
+        </div>
         <p class="post-desc">작년에 산 무선 키보드입니다. 몇 번 쓰지 않아 상태가 아주 좋고 키 눌림도 부드럽습니다. 수신기와 설명서도 함께 드려요. 역삼역 근처에서 직접 거래합니다.</p>
         <div class="seller"><div class="avatar"></div><div><p class="seller-name">역삼이웃</p><p class="seller-town">역삼동</p></div></div>
         <div class="actions">
           <button class="btn-like" id="likeBtn">찜하기</button>
           <button class="btn-ask" id="askBtn">판매자에게 문의하기</button>
         </div>
+        <section class="qna">
+          <h2 class="qna-title">이웃들의 문의 <span class="qna-count">3</span></h2>
+          <ul class="qna-list">
+            <li class="qna-item">
+              <div class="qna-head"><span class="qna-author">키보드덕후</span><span class="qna-date">2026.12.08</span></div>
+              <p class="qna-question">블루투스로도 연결되나요, 아니면 수신기로만 쓸 수 있나요?</p>
+              <div class="qna-answer">
+                <p class="qna-answer-label">판매자 답변 · 2026.12.08</p>
+                <p>수신기(USB) 전용 제품이에요. 수신기는 함께 드립니다.</p>
+              </div>
+            </li>
+            <li class="qna-item">
+              <div class="qna-head"><span class="qna-author">선릉직장인</span><span class="qna-date">2026.12.09</span></div>
+              <p class="qna-question">혹시 평일 저녁 7시쯤 역삼역에서 거래 가능할까요?</p>
+              <div class="qna-answer">
+                <p class="qna-answer-label">판매자 답변 · 2026.12.09</p>
+                <p>네, 평일 저녁 7시 이후면 괜찮아요. 채팅으로 시간 맞춰요!</p>
+              </div>
+            </li>
+            <li class="qna-item">
+              <div class="qna-head"><span class="qna-author">도곡동주민</span><span class="qna-date">2026.12.10</span><span class="badge waiting">답변 대기</span></div>
+              <p class="qna-question">마우스도 같이 판매하시는 건가요? 사진에 함께 있어서 여쭤봅니다.</p>
+            </li>
+          </ul>
+        </section>
       </div>
-    </section>
-    <section class="inquiries">
-      <h2>이웃들의 문의</h2>
-      <ul class="inq-list">
-        <li>
-          <div class="inq-meta"><b>대치동새내기</b> · 2026-12-07</div>
-          <p class="inq-q">아직 판매 중인가요? 주말에 역삼역에서 거래 가능할까요?</p>
-          <p class="inq-a"><span>판매자 답변</span> 네, 판매 중입니다. 토요일 오후 3시 괜찮으세요?</p>
-        </li>
-        <li>
-          <div class="inq-meta"><b>논현동주민</b> · 2026-12-08</div>
-          <p class="inq-q">맥북에서도 연결되나요?</p>
-          <p class="inq-a"><span>판매자 답변</span> 블루투스로 맥북에서도 잘 됩니다.</p>
-        </li>
-        <li>
-          <div class="inq-meta"><b>삼성동이웃</b> · 2026-12-09</div>
-          <p class="inq-q">키보드 덮개도 함께 주시나요?</p>
-          <p class="inq-a waiting">아직 답변이 없습니다.</p>
-        </li>
-      </ul>
     </section>
   </main>
   <footer class="site-footer">© 2026 동네북. 이웃과 함께하는 동네 중고거래</footer>
@@ -60,12 +68,15 @@
     </div>
   </div>
   <div class="overlay" id="offerOverlay">
-    <div class="popup">
+    <div class="popup popup-sm">
       <h3>가격 제안하기</h3>
-      <p class="sub">판매 가격 35,000원 · 17,500원 이상, 35,000원 미만으로 제안할 수 있어요.</p>
-      <input id="offerInput" type="number" placeholder="제안할 금액(원)">
-      <p class="offer-msg" id="offerMsg"></p>
-      <div class="row"><button class="btn-cancel" id="offerCancel">취소</button><button class="btn-send" id="offerSend">제안 보내기</button></div>
+      <p class="sub">무선 키보드 · 판매가 35,000원</p>
+      <div class="offer-field" id="offerField">
+        <input id="offerInput" type="text" inputmode="numeric" placeholder="제안할 금액">
+        <span>원</span>
+      </div>
+      <p class="offer-help" id="offerHelp">17,500원 이상 35,000원 미만으로 입력해 주세요.</p>
+      <div class="row"><button class="btn-cancel" id="offerCancelBtn">취소</button><button class="btn-send" id="offerSendBtn">제안 보내기</button></div>
     </div>
   </div>
   <script src="script.js"></script>

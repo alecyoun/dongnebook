@@ -19,7 +19,15 @@ body { font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; color: #
 .badge.selling { background: #dcfce7; color: #15803d; }
 .badge.reserved { background: #fef3c7; color: #b45309; }
 .badge.done { background: #e5e7eb; color: #4b5563; }
-.price-note { font-size: 13px; color: #6b7280; margin-top: -8px; }
+.price-row { display: flex; align-items: center; gap: 8px; margin-top: -8px; }
+.price-note { font-size: 13px; color: #6b7280; }
+.btn-offer { height: 28px; padding: 0 12px; border: 1px solid #ea580c; border-radius: 999px; background: #fff; color: #ea580c; font-size: 13px; font-weight: 600; cursor: pointer; }
+.popup-sm { width: 340px; }
+.offer-field { display: flex; align-items: center; gap: 8px; }
+.offer-field input { flex: 1; min-width: 0; height: 44px; border: 1px solid #d1d5db; border-radius: 10px; padding: 0 12px; font: inherit; font-size: 16px; text-align: right; }
+.offer-field.error input { border-color: #dc2626; }
+.offer-help { margin-top: 8px; font-size: 13px; color: #6b7280; }
+.offer-help.error { color: #dc2626; }
 .seller { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid #e5e7eb; border-radius: 10px; }
 .avatar { width: 40px; height: 40px; border-radius: 50%; background: #e5e7eb; }
 .seller-name { font-weight: 600; }
@@ -27,6 +35,17 @@ body { font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; color: #
 .actions { display: flex; gap: 12px; margin-top: 8px; }
 .btn-like { flex: 1; height: 56px; border: 1.5px solid #ea580c; border-radius: 8px; background: #fff; color: #ea580c; font-size: 16px; font-weight: 600; cursor: pointer; }
 .actions .btn-ask { flex: 2; height: 56px; }
+.qna { margin-top: 16px; padding-top: 20px; border-top: 1px solid #e5e7eb; }
+.qna-title { font-size: 18px; font-weight: 700; margin-bottom: 12px; }
+.qna-count { color: #ea580c; }
+.qna-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.qna-item { padding: 14px 16px; border: 1px solid #e5e7eb; border-radius: 10px; }
+.qna-head { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #6b7280; }
+.qna-author { font-weight: 600; color: #1f2937; }
+.qna-question { margin-top: 6px; line-height: 1.6; }
+.qna-answer { margin-top: 10px; padding: 10px 12px; background: #fff7ed; border-left: 3px solid #ea580c; border-radius: 6px; font-size: 14px; color: #4b5563; line-height: 1.6; }
+.qna-answer-label { font-size: 12px; font-weight: 600; color: #ea580c; margin-bottom: 2px; }
+.badge.waiting { margin-left: auto; background: #fef3c7; color: #b45309; font-size: 12px; }
 .overlay { position: fixed; inset: 0; background: rgba(17, 24, 39, .5); display: none; align-items: center; justify-content: center; }
 .overlay.show { display: flex; }
 .popup { width: 420px; background: #fff; border-radius: 16px; padding: 24px; box-shadow: 0 20px 40px rgba(0,0,0,.2); }
@@ -46,19 +65,5 @@ body { font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; color: #
   .post-info { padding: 20px 16px 110px; }
   .actions { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid #e5e7eb; padding: 12px 16px; margin: 0; }
   .btn-like, .actions .btn-ask { height: 56px; }
-  .popup { width: calc(100% - 32px); }
+  .popup, .popup-sm { width: calc(100% - 32px); }
 }
-
-.btn-offer { margin-left: 8px; padding: 4px 10px; border: 1px solid #ea580c; border-radius: 999px; background: #fff; color: #ea580c; font-size: 12px; cursor: pointer; }
-.inquiries { max-width: 1080px; margin: 24px auto 0; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px 32px; }
-.inquiries h2 { font-size: 18px; margin-bottom: 8px; }
-.inq-list { list-style: none; }
-.inq-list li { padding: 14px 0; border-top: 1px solid #f1f5f9; }
-.inq-meta { font-size: 13px; color: #6b7280; }
-.inq-q { margin-top: 4px; }
-.inq-a { margin-top: 8px; padding: 10px 12px; background: #fff7ed; border-radius: 8px; font-size: 14px; }
-.inq-a span { font-weight: 700; color: #c2410c; margin-right: 6px; }
-.inq-a.waiting { background: #f3f4f6; color: #6b7280; }
-.popup input { width: 100%; height: 44px; border: 1px solid #d1d5db; border-radius: 10px; padding: 0 12px; font: inherit; }
-.offer-msg { min-height: 20px; margin-top: 8px; font-size: 13px; color: #dc2626; }
-@media (max-width: 768px) { .inquiries { margin: 0; border-radius: 0; border-left: none; border-right: none; padding: 20px 16px 120px; } }

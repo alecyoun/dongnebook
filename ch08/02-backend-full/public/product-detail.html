@@ -3,6 +3,7 @@
 <title>판매글 - 동네북</title><link rel="stylesheet" href="/style.css"><script src="/config.js"></script><script src="/common.js"></script></head>
 <body>
 <div class="wrap"><div class="detail" id="d"></div></div>
+<div class="wrap" id="inqWrap" style="display:none;margin-top:-24px"><div class="box" style="max-width:none"><h2 style="font-size:18px;margin-bottom:10px">문의</h2><div id="inq"></div></div></div>
 <script>
 header('home');
 const id = location.pathname.split('/')[2];
@@ -24,12 +25,31 @@ async function load() {
       ${statusSel}
       <div class="desc">${esc(p.description)}</div>
       ${ownerBtns}
-      ${window.STAGE >= 9 && mine ? '' : '<button class="btn ask">판매자에게 문의하기</button>'}
+      ${window.STAGE >= 9 && mine ? '' : '<button class="btn ask" onclick="openAsk()">판매자에게 문의하기</button>'}
+      <div id="askBox" style="display:none;margin-top:12px"><textarea id="askText" rows="3" style="width:100%;padding:10px;border:1px solid #cfd8d3;border-radius:8px;font:inherit" placeholder="판매자에게 궁금한 점을 적어 주세요."></textarea><div class="row" style="margin-top:8px"><button class="btn green" onclick="sendAsk()">문의 보내기</button></div></div>
     </div>`;
   const st = document.getElementById('st');
   if (st) st.onchange = async () => { const fd = new FormData(); fd.append('status', st.value); await fetch('/api/products/' + id, { method: 'PUT', body: fd }); load(); };
 }
 async function del() { if (!confirm('이 판매글을 삭제할까요?')) return; await fetch('/api/products/' + id, { method: 'DELETE' }); location.href = '/'; }
-load();
+async function loadInq() {
+  if (window.STAGE < 10) return;
+  document.getElementById('inqWrap').style.display = '';
+  const list = await (await fetch('/api/products/' + id + '/inquiries')).json();
+  document.getElementById('inq').innerHTML = list.length ? list.map(q => `
+    <div style="padding:12px 0;border-top:1px solid #eef1ef">
+      <div class="meta"><b>${esc(q.buyerNickname)}</b> · ${ago(q.createdAt)} <span class="badge ${q.answer ? 's-판매중' : 's-예약중'}" style="margin-left:6px">${q.answer ? '답변 완료' : '답변 대기 중'}</span></div>
+      <div style="margin-top:4px">${esc(q.content)}</div>
+      ${q.answer ? `<div style="margin-top:8px;padding:10px 12px;background:#f3f7f4;border-radius:8px"><b>판매자 답변</b> ${esc(q.answer)}</div>` : ''}
+    </div>`).join('') : '<p class="meta">아직 문의가 없습니다.</p>';
+}
+function openAsk() { if (!window.ME) { location.href = '/login'; return; } document.getElementById('askBox').style.display = ''; document.getElementById('askText').focus(); }
+async function sendAsk() {
+  const content = document.getElementById('askText').value.trim(); if (!content) return;
+  const r = await fetch('/api/products/' + id + '/inquiries', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content }) });
+  if (!r.ok) { alert((await r.json()).error); return; }
+  document.getElementById('askText').value = ''; document.getElementById('askBox').style.display = 'none'; loadInq();
+}
+load(); loadInq();
 </script>
 </body></html>

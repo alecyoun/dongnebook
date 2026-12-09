@@ -114,7 +114,7 @@ const page = (f) => (req, res) => res.sendFile(path.join(pub, f));
 app.get('/', page('index.html'));
 const needLogin = (req, res, next) => (STAGE >= 9 && !me(req) ? res.redirect('/login?next=' + encodeURIComponent(req.originalUrl)) : next());
 app.get('/products/new', needLogin, page('product-new.html'));
-app.get('/products/:id/edit', page(STAGE >= 5 ? 'product-new.html' : 'product-edit.html'));
+app.get('/products/:id/edit', page('product-new.html'));
 if (STAGE >= 5) { app.get('/products/:id', page('product-detail.html')); app.get('/me', page('me.html')); }
 if (STAGE >= 7) { app.get('/signup', page('signup.html')); app.get('/login', page('login.html')); }
 app.use(express.static(pub, { index: false }));

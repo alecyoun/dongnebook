@@ -60,3 +60,12 @@ textarea { height: 100px; resize: vertical; }
 .small { font-size: 13px; color: #7a857f; text-align: center; margin-top: 16px; }
 .small a { color: #1f9d55; font-weight: 600; }
 .ask { margin-top: 16px; }
+
+/* STAGE 1~4 (8장) 목록 */
+.simple-list { display: flex; flex-direction: column; gap: 10px; }
+.srow { display: flex; align-items: center; gap: 16px; background: #fff; border: 1px solid #e3e8e5; border-radius: 10px; padding: 12px 16px; }
+.srow img, .srow .noimg.small { width: 72px; height: 72px; object-fit: cover; border-radius: 8px; flex: none; }
+.srow .noimg.small { display: flex; align-items: center; justify-content: center; font-size: 12px; color: #8a958f; background: #f1f4f2; }
+.srow .sbody { flex: 1; min-width: 0; }
+.srow .sbody .meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.srow .sbtn { display: flex; gap: 6px; }

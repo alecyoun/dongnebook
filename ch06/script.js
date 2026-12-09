@@ -13,23 +13,58 @@ document.getElementById('sendBtn').addEventListener('click', function () {
   overlay.classList.remove('show');
 });
 
-var PRICE = 35000;
+var price = Number(document.querySelector('.post-price').dataset.price);
+var minOffer = Math.ceil(price * 0.5);
 var offerOverlay = document.getElementById('offerOverlay');
+var offerField = document.getElementById('offerField');
 var offerInput = document.getElementById('offerInput');
-var offerMsg = document.getElementById('offerMsg');
-document.getElementById('offerBtn').addEventListener('click', function () {
-  offerInput.value = ''; offerMsg.textContent = '';
-  offerOverlay.classList.add('show');
-});
-document.getElementById('offerCancel').addEventListener('click', function () {
-  offerOverlay.classList.remove('show');
-});
-document.getElementById('offerSend').addEventListener('click', function () {
-  var v = Number(offerInput.value);
-  if (!v || v < PRICE * 0.5 || v >= PRICE) {
-    offerMsg.textContent = '판매 가격의 50% 이상, 판매 가격 미만으로 입력해 주세요.';
+var offerHelp = document.getElementById('offerHelp');
+
+function format(n) {
+  return n.toLocaleString('ko-KR');
+}
+function setHelp(text, isError) {
+  offerHelp.textContent = text;
+  offerHelp.classList.toggle('error', isError);
+  offerField.classList.toggle('error', isError);
+}
+function resetHelp() {
+  setHelp(format(minOffer) + '원 이상 ' + format(price) + '원 미만으로 입력해 주세요.', false);
+}
+function sendOffer() {
+  var digits = offerInput.value.replace(/\D/g, '');
+  if (digits === '') {
+    setHelp('제안할 금액을 입력해 주세요.', true);
     return;
   }
-  alert(PRICE.toLocaleString() + '원짜리 물건에 ' + v.toLocaleString() + '원을 제안했습니다.');
+  var offer = Number(digits);
+  if (offer < minOffer) {
+    setHelp('판매가의 50%(' + format(minOffer) + '원) 이상부터 제안할 수 있어요.', true);
+    return;
+  }
+  if (offer >= price) {
+    setHelp('판매가(' + format(price) + '원)보다 낮은 금액만 제안할 수 있어요.', true);
+    return;
+  }
+  alert(format(price) + '원짜리 물건에 ' + format(offer) + '원을 제안했습니다.');
+  offerOverlay.classList.remove('show');
+}
+
+document.getElementById('offerBtn').addEventListener('click', function () {
+  offerInput.value = '';
+  resetHelp();
+  offerOverlay.classList.add('show');
+  offerInput.focus();
+});
+offerInput.addEventListener('input', function () {
+  var digits = offerInput.value.replace(/\D/g, '');
+  offerInput.value = digits === '' ? '' : format(Number(digits));
+  if (offerHelp.classList.contains('error')) resetHelp();
+});
+offerInput.addEventListener('keydown', function (e) {
+  if (e.key === 'Enter') sendOffer();
+});
+document.getElementById('offerCancelBtn').addEventListener('click', function () {
   offerOverlay.classList.remove('show');
 });
+document.getElementById('offerSendBtn').addEventListener('click', sendOffer);
